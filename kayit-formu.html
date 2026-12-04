@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tur Kayıt Formu | Gezgin Turizm</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">✈️ Gezgin<span>Turizm</span></a>
+      <nav class="nav">
+        <a href="index.html">Turlar</a>
+        <a href="tur-detay.html?id=1">Tur Detayı</a>
+        <a href="kayit-formu.html" class="active">Kayıt Formu</a>
+        <a href="tarihler-fiyatlar.html">Tarihler &amp; Fiyatlar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container form-sayfa">
+    <h1>Tur Kayıt Formu</h1>
+    <p class="alt-baslik">Bilgilerinizi doldurun, rezervasyonunuzu hemen oluşturalım.</p>
+
+    <div class="form-duzen">
+      <form id="kayitFormu" novalidate>
+        <fieldset>
+          <legend>Tur Bilgileri</legend>
+
+          <div class="form-grup">
+            <label for="tur">Tur *</label>
+            <select id="tur" name="tur">
+              <option value="">-- Tur seçiniz --</option>
+            </select>
+            <small class="hata"></small>
+          </div>
+
+          <div class="form-grup">
+            <label for="tarih">Tur Tarihi *</label>
+            <select id="tarih" name="tarih" disabled>
+              <option value="">-- Önce tur seçiniz --</option>
+            </select>
+            <small class="hata"></small>
+          </div>
+
+          <div class="form-grup">
+            <label for="kisiSayisi">Kişi Sayısı *</label>
+            <input type="number" id="kisiSayisi" name="kisiSayisi" min="1" max="10" value="1">
+            <small class="hata"></small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Kişisel Bilgiler</legend>
+
+          <div class="form-satir">
+            <div class="form-grup">
+              <label for="ad">Ad *</label>
+              <input type="text" id="ad" name="ad" placeholder="Adınız">
+              <small class="hata"></small>
+            </div>
+            <div class="form-grup">
+              <label for="soyad">Soyad *</label>
+              <input type="text" id="soyad" name="soyad" placeholder="Soyadınız">
+              <small class="hata"></small>
+            </div>
+          </div>
+
+          <div class="form-satir">
+            <div class="form-grup">
+              <label for="tc">T.C. Kimlik No *</label>
+              <input type="text" id="tc" name="tc" maxlength="11" placeholder="11 haneli">
+              <small class="hata"></small>
+            </div>
+            <div class="form-grup">
+              <label for="dogumTarihi">Doğum Tarihi *</label>
+              <input type="date" id="dogumTarihi" name="dogumTarihi">
+              <small class="hata"></small>
+            </div>
+          </div>
+
+          <div class="form-satir">
+            <div class="form-grup">
+              <label for="eposta">E-posta *</label>
+              <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com">
+              <small class="hata"></small>
+            </div>
+            <div class="form-grup">
+              <label for="telefon">Telefon *</label>
+              <input type="tel" id="telefon" name="telefon" placeholder="05XX XXX XX XX">
+              <small class="hata"></small>
+            </div>
+          </div>
+
+          <div class="form-grup">
+            <label>Oda Tipi *</label>
+            <div class="radio-grup">
+              <label><input type="radio" name="odaTipi" value="Tek Kişilik"> Tek Kişilik</label>
+              <label><input type="radio" name="odaTipi" value="Çift Kişilik" checked> Çift Kişilik</label>
+              <label><input type="radio" name="odaTipi" value="Üç Kişilik"> Üç Kişilik</label>
+            </div>
+            <small class="hata"></small>
+          </div>
+
+          <div class="form-grup">
+            <label for="not">Notunuz</label>
+            <textarea id="not" name="not" rows="3" maxlength="300" placeholder="Özel istekleriniz (isteğe bağlı)"></textarea>
+          </div>
+
+          <div class="form-grup">
+            <label class="checkbox"><input type="checkbox" id="sozlesme"> Tur sözleşmesini okudum ve kabul ediyorum. *</label>
+            <small class="hata"></small>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-buyuk">Kaydı Tamamla</button>
+      </form>
+
+      <!-- Sağ tarafta canlı özet -->
+      <aside class="ozet-kutu" id="ozetKutu">
+        <h3>Rezervasyon Özeti</h3>
+        <p class="bos">Tur ve tarih seçtiğinizde özet burada görünecek.</p>
+      </aside>
+    </div>
+
+    <!-- Başarılı kayıt mesajı -->
+    <div id="basariMesaji" class="basari gizli"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Gezgin Turizm · CEN227 Internet Programming Midterm Project</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
