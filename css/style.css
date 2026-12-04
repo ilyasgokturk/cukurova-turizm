@@ -61,9 +61,10 @@ h1 { font-size: 2rem; margin-bottom: 4px; }
 
 /* ---------- Hero ---------- */
 .hero {
-  background: linear-gradient(120deg, rgba(13, 71, 161, 0.92), rgba(255, 112, 67, 0.85));
+  background: linear-gradient(120deg, rgba(13, 71, 161, 0.75), rgba(255, 112, 67, 0.55)), url("../images/kapadokya-1.jpg") center / cover;
   color: #fff;
-  padding: 64px 0;
+  padding: 96px 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   text-align: center;
 }
 .hero h1 { font-size: 2.6rem; }
@@ -116,7 +117,9 @@ h1 { font-size: 2rem; margin-bottom: 4px; }
 }
 .tur-kart:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14); }
 .kart-gorsel { height: 170px; display: flex; align-items: center; justify-content: center; position: relative; }
-.kart-emoji { font-size: 4.5rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); }
+.kart-gorsel { overflow: hidden; }
+.kart-gorsel img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.tur-kart:hover .kart-gorsel img { transform: scale(1.06); }
 .etiket {
   background: rgba(255, 255, 255, 0.92);
   color: var(--yazi);
@@ -139,12 +142,14 @@ h1 { font-size: 2rem; margin-bottom: 4px; }
   color: #fff;
   border-radius: var(--radius);
   padding: 40px;
+  min-height: 340px;
   display: flex;
-  align-items: center;
-  gap: 28px;
+  align-items: flex-end;
   margin-bottom: 24px;
+  background-size: cover;
+  background-position: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
-.detay-emoji { font-size: 6rem; }
 .detay-ust h1 { font-size: 2.3rem; margin-top: 8px; }
 .detay-duzen { display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start; }
 .kutu { background: var(--kart); border-radius: var(--radius); padding: 24px; box-shadow: var(--golge); margin-bottom: 24px; }
@@ -232,7 +237,7 @@ legend { font-size: 1.15rem; font-weight: 700; color: var(--ana-koyu); margin-bo
 .ozet-kutu h3 { margin-bottom: 12px; }
 .ozet-kutu p { margin-bottom: 6px; }
 .ozet-kutu hr { border: none; border-top: 1px solid var(--cizgi); margin: 12px 0; }
-.ozet-gorsel { height: 90px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 12px; }
+.ozet-gorsel { width: 100%; height: 140px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; display: block; }
 .ozet-satir { display: flex; justify-content: space-between; }
 .ozet-satir.toplam { font-size: 1.2rem; font-weight: 800; color: var(--ana-koyu); }
 
@@ -273,6 +278,35 @@ legend { font-size: 1.15rem; font-weight: 700; color: var(--ana-koyu); margin-bo
 .bolum-baslik { margin-bottom: 14px; }
 .bos { color: var(--soluk); text-align: center; padding: 24px; }
 
+/* ---------- Galeri ve Lightbox ---------- */
+.galeri { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.galeri figure { border-radius: 10px; overflow: hidden; background: var(--arka); }
+.galeri img { width: 100%; height: 170px; object-fit: cover; display: block; cursor: zoom-in; transition: opacity 0.2s; }
+.galeri img:hover { opacity: 0.85; }
+.galeri figcaption { padding: 8px 10px; font-size: 0.85rem; color: var(--soluk); }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 100;
+  padding: 24px;
+}
+.lightbox.gizli { display: none; }
+.lightbox figure { max-width: 90vw; text-align: center; }
+.lightbox img { max-width: 100%; max-height: 80vh; border-radius: 8px; }
+.lightbox figcaption { color: #fff; margin-top: 10px; }
+.lightbox button { background: rgba(255, 255, 255, 0.15); color: #fff; border: none; cursor: pointer; border-radius: 50%; }
+.lightbox button:hover { background: rgba(255, 255, 255, 0.3); }
+.lb-ok { width: 48px; height: 48px; font-size: 2rem; flex-shrink: 0; }
+.lb-kapat { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; font-size: 1.2rem; }
+
+.krediler { list-style: none; font-size: 0.85rem; color: var(--soluk); display: grid; gap: 4px; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 20px 0; font-size: 0.9rem; }
 
@@ -285,6 +319,7 @@ legend { font-size: 1.15rem; font-weight: 700; color: var(--ana-koyu); margin-bo
 @media (max-width: 600px) {
   .hero { padding: 40px 0; }
   .hero h1 { font-size: 1.8rem; }
-  .detay-ust { flex-direction: column; text-align: center; padding: 28px; }
+  .detay-ust { padding: 24px; min-height: 260px; }
+  .lb-ok { display: none; }
   .form-satir, .iki-sutun { grid-template-columns: 1fr; }
 }

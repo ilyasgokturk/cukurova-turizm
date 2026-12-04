@@ -31,6 +31,11 @@ if (!tur) {
       </div>`;
   }).join("");
 
+  // Fotoğraf galerisi
+  const galeriHTML = tur.resimler.map(function (r, i) {
+    return `<figure><img src="${r.src}" alt="${r.alt}" data-index="${i}"><figcaption>${r.alt}</figcaption></figure>`;
+  }).join("");
+
   // Yaklaşan tarihler - her biri forma tur ve tarih bilgisini taşır
   const tarihHTML = tur.tarihler.map(function (t) {
     const kalan = t.kontenjan - doluKisiSayisi(tur.id, t.baslangic);
@@ -46,8 +51,7 @@ if (!tur) {
   }).join("");
 
   detayAlani.innerHTML = `
-    <section class="detay-ust" style="background:${tur.renk}">
-      <span class="detay-emoji">${tur.emoji}</span>
+    <section class="detay-ust" style="background-image:linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1)), url('${tur.resimler[0].src}')">
       <div>
         <span class="etiket">${tur.kategori}</span>
         <h1>${tur.ad}</h1>
@@ -60,6 +64,11 @@ if (!tur) {
         <section class="kutu">
           <h2>Tur Hakkında</h2>
           <p>${tur.aciklama}</p>
+        </section>
+
+        <section class="kutu">
+          <h2>Fotoğraflar</h2>
+          <div class="galeri">${galeriHTML}</div>
         </section>
 
         <section class="kutu">
@@ -83,4 +92,40 @@ if (!tur) {
       </aside>
     </div>
   `;
+}
+
+// ---------- Lightbox: fotoğrafa tıklayınca büyük göster ----------
+if (tur) {
+  const lightbox = document.createElement("div");
+  lightbox.className = "lightbox gizli";
+  lightbox.innerHTML = `
+    <button class="lb-kapat" aria-label="Kapat">✕</button>
+    <button class="lb-ok lb-onceki" aria-label="Önceki">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-ok lb-sonraki" aria-label="Sonraki">›</button>`;
+  document.body.appendChild(lightbox);
+
+  let aktif = 0;
+  function goster(i) {
+    aktif = (i + tur.resimler.length) % tur.resimler.length;
+    lightbox.querySelector("img").src = tur.resimler[aktif].src;
+    lightbox.querySelector("img").alt = tur.resimler[aktif].alt;
+    lightbox.querySelector("figcaption").textContent = tur.resimler[aktif].alt;
+    lightbox.classList.remove("gizli");
+  }
+  function kapat() { lightbox.classList.add("gizli"); }
+
+  document.querySelector(".galeri").addEventListener("click", function (e) {
+    if (e.target.tagName === "IMG") goster(Number(e.target.dataset.index));
+  });
+  lightbox.querySelector(".lb-kapat").addEventListener("click", kapat);
+  lightbox.querySelector(".lb-onceki").addEventListener("click", function () { goster(aktif - 1); });
+  lightbox.querySelector(".lb-sonraki").addEventListener("click", function () { goster(aktif + 1); });
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) kapat(); });
+  document.addEventListener("keydown", function (e) {
+    if (lightbox.classList.contains("gizli")) return;
+    if (e.key === "Escape") kapat();
+    if (e.key === "ArrowLeft") goster(aktif - 1);
+    if (e.key === "ArrowRight") goster(aktif + 1);
+  });
 }

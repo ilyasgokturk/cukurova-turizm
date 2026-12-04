@@ -162,3 +162,8 @@ sadeceMusait.addEventListener("change", tabloyuCiz);
 
 tabloyuCiz();
 kayitlariCiz();
+
+// ---------- Fotoğraf kaynakları ----------
+document.getElementById("krediler").innerHTML = FOTO_KREDILERI.map(function (k) {
+  return `<li>${k.aciklama}: <a href="${k.kaynak}" target="_blank" rel="noopener">${k.yazar}</a>, ${k.lisans}, Wikimedia Commons</li>`;
+}).join("");

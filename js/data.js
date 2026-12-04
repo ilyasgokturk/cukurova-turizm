@@ -5,6 +5,10 @@
 const TURLAR = [
   {
     id: 1,
+    resimler: [
+      { src: "images/kapadokya-1.jpg", alt: "Göreme üzerinde sıcak hava balonları" },
+      { src: "images/kapadokya-2.jpg", alt: "Kızıl Vadi ve balon" }
+    ],
     ad: "Kapadokya Balon Turu",
     bolge: "İç Anadolu",
     kategori: "Kültür",
@@ -30,6 +34,10 @@ const TURLAR = [
   },
   {
     id: 2,
+    resimler: [
+      { src: "images/pamukkale-1.jpg", alt: "Pamukkale travertenleri" },
+      { src: "images/pamukkale-2.jpg", alt: "Efes Celsus Kütüphanesi" }
+    ],
     ad: "Pamukkale & Efes Turu",
     bolge: "Ege",
     kategori: "Tarih",
@@ -56,6 +64,10 @@ const TURLAR = [
   },
   {
     id: 3,
+    resimler: [
+      { src: "images/karadeniz-1.jpg", alt: "Uzungöl" },
+      { src: "images/karadeniz-2.jpg", alt: "Ayder Yaylası" }
+    ],
     ad: "Karadeniz Yaylaları",
     bolge: "Karadeniz",
     kategori: "Doğa",
@@ -83,6 +95,10 @@ const TURLAR = [
   },
   {
     id: 4,
+    resimler: [
+      { src: "images/mardin-1.jpg", alt: "Eski Mardin" },
+      { src: "images/mardin-2.jpg", alt: "Mardin manzarası" }
+    ],
     ad: "Mardin & Midyat Turu",
     bolge: "Güneydoğu Anadolu",
     kategori: "Kültür",
@@ -107,6 +123,10 @@ const TURLAR = [
   },
   {
     id: 5,
+    resimler: [
+      { src: "images/bodrum-1.jpg", alt: "Bodrum Kalesi" },
+      { src: "images/bodrum-2.jpg", alt: "Koyda demirli gulet" }
+    ],
     ad: "Bodrum Mavi Yolculuk",
     bolge: "Ege",
     kategori: "Deniz",
@@ -135,6 +155,10 @@ const TURLAR = [
   },
   {
     id: 6,
+    resimler: [
+      { src: "images/roma-1.jpg", alt: "Kolezyum, Roma" },
+      { src: "images/roma-2.jpg", alt: "Floransa Duomo" }
+    ],
     ad: "Roma & Floransa",
     bolge: "Yurt Dışı - İtalya",
     kategori: "Yurt Dışı",
@@ -201,3 +225,19 @@ function doluKisiSayisi(turId, baslangic) {
       return toplam + k.kisiSayisi;
     }, 0);
 }
+
+// Fotoğraf kaynakları (Wikimedia Commons) - lisanslar yazar adı belirtilmesini gerektirir
+const FOTO_KREDILERI = [
+  { dosya: "kapadokya-1.jpg", aciklama: "Göreme üzerinde sıcak hava balonları", yazar: "Adam Jones from Kelowna, BC, Canada", lisans: "CC BY-SA 2.0", kaynak: "https://commons.wikimedia.org/wiki/File:Balloons_in_Flight_over_Goreme_-_Cappadocia_-_Turkey_-_02_(5761025929).jpg" },
+  { dosya: "kapadokya-2.jpg", aciklama: "Kızıl Vadi ve balon", yazar: "Aquinoxmedia", lisans: "CC BY-SA 4.0", kaynak: "https://commons.wikimedia.org/wiki/File:Cappadocia_Goreme_red_valley_cave_with_balloon_in_background.jpg" },
+  { dosya: "pamukkale-1.jpg", aciklama: "Pamukkale travertenleri", yazar: "A.Savin", lisans: "FAL", kaynak: "https://commons.wikimedia.org/wiki/File:TR_Pamukkale_White_Terraces_asv2020-02_img16.jpg" },
+  { dosya: "pamukkale-2.jpg", aciklama: "Efes Celsus Kütüphanesi", yazar: "Bernard Gagnon", lisans: "CC BY-SA 3.0", kaynak: "https://commons.wikimedia.org/wiki/File:Ephesus_-_Celsus_Library.jpg" },
+  { dosya: "karadeniz-1.jpg", aciklama: "Uzungöl", yazar: "Hamdigumus", lisans: "CC0", kaynak: "https://commons.wikimedia.org/wiki/File:Uzung%C3%B6l,_Trabzon_2014.jpg" },
+  { dosya: "karadeniz-2.jpg", aciklama: "Ayder Yaylası", yazar: "Dr. Zeynel Cebeci", lisans: "CC BY-SA 3.0", kaynak: "https://commons.wikimedia.org/wiki/File:Ayder_Plateau_@_Rize-Turkey.JPG" },
+  { dosya: "mardin-1.jpg", aciklama: "Eski Mardin", yazar: "Radosław Botev", lisans: "CC BY 3.0 pl", kaynak: "https://commons.wikimedia.org/wiki/File:Mardin_old_city.jpg" },
+  { dosya: "mardin-2.jpg", aciklama: "Mardin manzarası", yazar: "Adam Jones from Kelowna, BC, Canada", lisans: "CC BY-SA 2.0", kaynak: "https://commons.wikimedia.org/wiki/File:Old_City_View_with_Birds_Swooping_-_Mardin_-_Turkey_(5789547856).jpg" },
+  { dosya: "bodrum-1.jpg", aciklama: "Bodrum Kalesi", yazar: "David Broad", lisans: "CC BY 3.0", kaynak: "https://commons.wikimedia.org/wiki/File:Bodrum_Turkey_-_Castle_of_St._Peter_-_panoramio.jpg" },
+  { dosya: "bodrum-2.jpg", aciklama: "Koyda demirli gulet", yazar: "Chris Mitchell", lisans: "CC BY-SA 4.0", kaynak: "https://commons.wikimedia.org/wiki/File:Bodrum_02.jpg" },
+  { dosya: "roma-1.jpg", aciklama: "Kolezyum, Roma", yazar: "Diliff", lisans: "CC BY-SA 2.5", kaynak: "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg" },
+  { dosya: "roma-2.jpg", aciklama: "Floransa Duomo", yazar: "Petar Milošević", lisans: "CC BY-SA 4.0", kaynak: "https://commons.wikimedia.org/wiki/File:Florence_Duomo_from_Michelangelo_hill.jpg" }
+];

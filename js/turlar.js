@@ -23,7 +23,7 @@ function kartOlustur(tur) {
   kart.className = "tur-kart";
   kart.innerHTML = `
     <div class="kart-gorsel" style="background:${tur.renk}">
-      <span class="kart-emoji">${tur.emoji}</span>
+      <img src="${tur.resimler[0].src}" alt="${tur.resimler[0].alt}" loading="lazy">
       <span class="etiket">${tur.kategori}</span>
     </div>
     <div class="kart-icerik">

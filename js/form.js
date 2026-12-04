@@ -79,7 +79,7 @@ function ozetiGuncelle() {
   }
   ozetKutu.innerHTML = `
     <h3>Rezervasyon Özeti</h3>
-    <div class="ozet-gorsel" style="background:${h.tur.renk}">${h.tur.emoji}</div>
+    <img class="ozet-gorsel" src="${h.tur.resimler[0].src}" alt="${h.tur.resimler[0].alt}">
     <p><strong>${h.tur.ad}</strong></p>
     <p>📅 ${tarihFormatla(h.tarih.baslangic)} – ${tarihFormatla(h.tarih.bitis)}</p>
     <p>🛏️ ${secilenOdaTipi()}</p>

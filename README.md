@@ -36,3 +36,7 @@ js/detay.js    -> detay sayfası
 js/form.js     -> form ve doğrulama
 js/tablo.js    -> tablo sayfası
 ```
+
+## Fotoğraf kaynakları
+
+Tüm fotoğraflar [Wikimedia Commons](https://commons.wikimedia.org)'tan alınmıştır. Yazar ve lisans bilgileri `js/data.js` içindeki `FOTO_KREDILERI` listesinde ve "Tarihler & Fiyatlar" sayfasının altında yer alır.
