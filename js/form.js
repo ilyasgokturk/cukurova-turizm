@@ -197,7 +197,7 @@ form.addEventListener("submit", function (e) {
 
   const h = toplamHesapla();
   const kayit = {
-    kayitNo: "GZ" + Date.now().toString().slice(-6),
+    kayitNo: "CT" + Date.now().toString().slice(-6),
     turId: h.tur.id,
     turAdi: h.tur.ad,
     tarih: h.tarih.baslangic,

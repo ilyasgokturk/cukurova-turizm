@@ -1,4 +1,4 @@
-# Gezgin Turizm – Seyahat Acentesi Sitesi
+# Çukurova Turizm – Seyahat Acentesi Sitesi
 
 CEN227 Internet Programming Midterm Project
 

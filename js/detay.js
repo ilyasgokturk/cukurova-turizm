@@ -13,7 +13,7 @@ if (!tur) {
       <p>Lütfen <a href="index.html">tur listesinden</a> bir tur seçin.</p>
     </div>`;
 } else {
-  document.title = tur.ad + " | Gezgin Turizm";
+  document.title = tur.ad + " | Çukurova Turizm";
 
   // Dahil / hariç listeleri
   const dahilHTML = tur.dahil.map(function (m) { return "<li>✅ " + m + "</li>"; }).join("");
